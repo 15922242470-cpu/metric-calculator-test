@@ -10,7 +10,8 @@ def test_calculate_mean_basic():
 def test_calculate_mean_empty_list():
     calculator = MetricCalculator()
     data = []
-    result = calculator.calculate_mean(data)
+    with pytest.raises(ValueError, match="输入数据不能为空列表"):
+        calculator.calculate_mean(data)
 
 def test_calculate_accuracy_basic():
     calculator = MetricCalculator()
@@ -23,13 +24,15 @@ def test_calculate_accuracy_empty():
     calculator = MetricCalculator()
     y_true = []
     y_pred = []
-    result = calculator.calculate_accuracy(y_true, y_pred)
+    with pytest.raises(ValueError, match="输入数据不能为空列表"):
+        calculator.calculate_accuracy(y_true, y_pred)
 
 def test_calculate_accuracy_different_lengths():
     calculator = MetricCalculator()
     y_true = [1, 0, 1]
     y_pred = [1, 0]
-    result = calculator.calculate_accuracy(y_true, y_pred)
+    with pytest.raises(ValueError, match="y_true 和 y_pred 的长度必须相同"):
+        calculator.calculate_accuracy(y_true, y_pred)
 
 def test_add_metric():
     calculator = MetricCalculator()
